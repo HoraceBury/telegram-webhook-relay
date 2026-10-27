@@ -395,6 +395,49 @@ you log out. To keep it running in the background, the simplest options:
 Create a task that runs `node.exe C:\tv-webhook\webhook-server.js` at
 system startup, with "Run whether user is logged on or not" checked.
 
+**Option C — pm2**
+pm2 is a Node process manager that restarts the app if it exits and
+gives you easy status and log commands. From an **elevated** PowerShell
+(needed to bind port 80, see Section 7):
+
+```powershell
+npm install -g pm2
+cd C:\tv-webhook
+pm2 start webhook-server.js --name tv-webhook
+pm2 save
+```
+
+Day-to-day commands:
+
+```powershell
+pm2 status                # is it running?
+pm2 logs tv-webhook       # tail console output
+pm2 restart tv-webhook    # restart after replacing webhook-server.js
+pm2 stop tv-webhook       # stop it
+```
+
+Notes:
+
+- **Don't use `--watch`.** The app writes `webhook.log` and
+  `trade-context.json` into its own folder, so pm2's watcher would
+  restart it on every log line or trade. You don't need it for config
+  changes either: edits to `config.json` are reloaded automatically.
+  You only need `pm2 restart` after changing `webhook-server.js`.
+- **Start on boot needs an extra step on Windows.** `pm2 startup` only
+  works on Linux/macOS. On Windows, install pm2 as a service with
+  [pm2-installer](https://github.com/jessety/pm2-installer), or use
+  `pm2-windows-startup`:
+
+  ```powershell
+  npm install -g pm2-windows-startup
+  pm2-startup install
+  pm2 save
+  ```
+
+  Without one of these, pm2 and the app won't come back after a VPS
+  reboot. If start-on-boot is all you need, NSSM (Option A) is
+  simpler.
+
 ## 9. Security notes
 
 - **Open only the port you need** in the Windows Firewall (and your
