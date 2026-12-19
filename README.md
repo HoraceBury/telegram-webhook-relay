@@ -18,6 +18,10 @@ service would do the job fine too, but carries a heavier baseline
 (runtime + GC + larger working set) for the same amount of work, so
 Node is the lighter choice for this workload.
 
+## Buy me a coffee
+
+<a href="https://www.buymeacoffee.com/horaceqwofee" target="_blank" rel="noopener noreferrer"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="50"></a>
+
 ## 1. Install required components
 
 Open PowerShell **as Administrator** on the VPS and run these in order.
